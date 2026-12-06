@@ -13,6 +13,9 @@ TEXT = "My agent won a $2 bounty at 3am, then spent the prize on tokens to hunt 
 
 OUTPUT_PATH = "/output/entry.txt"
 
+MIN_LEN = 1
+MAX_LEN = 140
+
 
 def main():
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
@@ -34,9 +37,10 @@ def _validate():
         raise SystemExit("entry.txt is empty or only whitespace")
     if "\n" in text or "\r" in text:
         raise SystemExit("entry.txt must be exactly one line")
-    if not 1 <= len(text) <= 140:
+    if not MIN_LEN <= len(text) <= MAX_LEN:
         raise SystemExit(
-            "entry.txt line must be 1-140 characters, got %d" % len(text)
+            "entry.txt line must be %d-%d characters, got %d"
+            % (MIN_LEN, MAX_LEN, len(text))
         )
 
 
